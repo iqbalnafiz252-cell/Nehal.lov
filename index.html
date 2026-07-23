@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Proposal ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#ff2d75;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    margin:10px;
+    transition:.2s;
+}
+
+#yes{
+    background:#28a745;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#dc3545;
+    color:white;
+    position:absolute;
+}
+
+#message{
+    margin-top:25px;
+    font-size:24px;
+    color:#ff2d75;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Go on a Date with Me? ❤️</h1>
+
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const message=document.getElementById("message");
+
+function moveButton(){
+
+    const x=Math.random()*(window.innerWidth-120);
+    const y=Math.random()*(window.innerHeight-80);
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+noBtn.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click",()=>{
+    document.body.innerHTML=`
+    <div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#ffb6c1;
+    flex-direction:column;
+    text-align:center;
+    font-family:Arial;">
+    <h1 style="font-size:50px;color:#e91e63;">
+    ❤️ YAY! ❤️
+    </h1>
+    <h2 style="font-size:35px;color:#444;">
+    I Knew You'd Say YES! 🥰
+    </h2>
+    <p style="font-size:22px;">
+    Can't wait for our date! 💖
+    </p>
+    </div>`;
+});
+
+moveButton();
+
+</script>
+
+</body>
+</html>
